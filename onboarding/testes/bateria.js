@@ -4,6 +4,9 @@
 
    Uso:  BATERIA()  no formulário essencial
          BATERIA_EXTRAS()  no de extras
+   O rascunho é um por convite (window.KEY = hawki_onb_ess_<convite>), então a
+   bateria usa a chave da própria página e devolve ao navegador, no fim, o
+   que estava salvo nas chaves que ela mexe.
    Devolve {total, falhas, falhou[]}. A régua da casa é 2 execuções
    consecutivas sem falha, na página publicada. */
 (function () {
@@ -158,9 +161,86 @@ function comum(F, cfg) {
   return clicaRemover;
 }
 
+/* guarda o que o navegador tinha nas chaves que a bateria mexe e devolve no fim */
+function guardaChaves() {
+  var nomes = [KEY, KEY_BASE, chaveDe('teste-bateria-a'), chaveDe('teste-bateria-b')], antes = {};
+  nomes.forEach(function (k) { try { antes[k] = localStorage.getItem(k) } catch (e) {} });
+  return { devolve: function () {
+    nomes.forEach(function (k) {
+      try { if (antes[k] === null || antes[k] === undefined) localStorage.removeItem(k); else localStorage.setItem(k, antes[k]) } catch (e) {}
+    });
+  } };
+}
+
+/* 2.3: rascunho de um convite nunca aparece em outro */
+function isolamento(F, base) {
+  var ok = F.ok;
+  ok('T18 chave inclui o convite', KEY === chaveDe(convite()) && KEY.indexOf(base) === 0 && (convite() ? KEY.indexOf(convite()) > 0 : true), KEY);
+  ok('T18b convites diferentes, chaves diferentes', chaveDe('nova-oral') !== chaveDe('oral-unic-itu') && chaveDe('nova-oral') !== KEY_BASE && chaveDe('') !== KEY_BASE,
+     [chaveDe('nova-oral'), chaveDe('oral-unic-itu'), chaveDe('')].join(' | '));
+  var marca = { v: 2, a: { s0_q0: 'CLINICA-DE-OUTRO-CONVITE' }, rep: {}, open: {}, vu: {} };
+  /* rascunho antigo, de chave fixa: nunca é lido */
+  localStorage.setItem(KEY_BASE, JSON.stringify(marca));
+  localStorage.removeItem(KEY);
+  var s = carregaRascunho();
+  ok('T18c rascunho antigo de chave fixa NAO e carregado', s.a.s0_q0 === undefined, JSON.stringify(s.a.s0_q0));
+  /* rascunho de outro convite gravado na chave desta página (carimbo diferente): descartado */
+  var m2 = JSON.parse(JSON.stringify(marca)); m2.convite = (convite() || 'x') + '-outro';
+  localStorage.setItem(KEY, JSON.stringify(m2));
+  s = carregaRascunho();
+  ok('T18d rascunho carimbado com outro convite e descartado', s.a.s0_q0 === undefined && s.convite === convite(), JSON.stringify([s.a.s0_q0, s.convite]));
+  /* rascunho do próprio convite: volta */
+  var m3 = JSON.parse(JSON.stringify(marca)); m3.a.s0_q0 = 'MESMO-CONVITE'; m3.convite = convite();
+  localStorage.setItem(KEY, JSON.stringify(m3));
+  s = carregaRascunho();
+  ok('T18e rascunho do proprio convite e recuperado', s.a.s0_q0 === 'MESMO-CONVITE', JSON.stringify(s.a.s0_q0));
+  /* o que se salva leva o carimbo */
+  F.zerar(); state.a.s0_q0 = 'X'; state.convite = convite(); localStorage.setItem(KEY, JSON.stringify(state));
+  ok('T18f rascunho salvo leva o convite', JSON.parse(localStorage.getItem(KEY)).convite === convite());
+  ok('T18g envio leva o convite da URL', pacote().convite === convite(), pacote().convite);
+  localStorage.removeItem(KEY_BASE);
+}
+
+/* parte 2 do pedido de 15/12: perguntas novas sempre no FIM do bloco */
+function versaoV3(F) {
+  var ok = F.ok;
+  function ultima(titulo) { var r = null; S.forEach(function (s) { if (s.t.indexOf(titulo) === 0) r = s.q[s.q.length - 1][0] }); return r }
+  function pos(titulo, prefixo) { var r = -1; S.forEach(function (s) { if (s.t.indexOf(titulo) === 0) s.q.forEach(function (q, i) { if (q[0].indexOf(prefixo) === 0) r = i }) }); return r }
+  ok('T19 versao_form essencial-v3', pacote().versao_form === 'essencial-v3', pacote().versao_form);
+  /* posições antigas não mudaram (a resposta é guardada pela posição) */
+  ok('T19b posicoes antigas intactas',
+     pos('Unidades', 'Esta unidade tem tabela') === 7 && pos('Sistema', 'Há migração') === 4 &&
+     pos('Número de WhatsApp', 'Esse número já foi banido') === 4 && pos('Profissionais', 'A Sofia pode oferecer') === 6 &&
+     pos('Quem assume', 'A recepção marca') === 3 && pos('Lembrete', 'Horário em que ela nunca') === 2 &&
+     pos('Teste e aceite', 'Alguém da clínica vai mexer') === 2 && pos('Convênio', 'Quando avisar') === 2 &&
+     pos('Quem assume', 'Quando a Sofia deve chamar') === 1);
+  ok('T19c perguntas novas no fim',
+     ultima('Unidades').indexOf('Datas em que esta unidade fecha') === 0 &&
+     ultima('Sistema').indexOf('O sistema precisa de alguma liberação') === 0 &&
+     ultima('Número de WhatsApp').indexOf('Quem já é paciente') === 0 &&
+     ultima('Profissionais').indexOf('Se o paciente pedir por esta pessoa') === 0 &&
+     ultima('Quem assume').indexOf('Qual mensagem a clínica aprova') === 0 &&
+     ultima('Lembrete').indexOf('Quando o paciente confirma') === 0 &&
+     ultima('Teste e aceite').indexOf('Ficou combinado na venda') === 0);
+  var n = 0; S.forEach(function (s) { n += s.q.length });
+  ok('T19d total de perguntas = 106 (95 + 11 novas)', n === 106, n);
+  /* bloco 8 virou lista: as 3 opções aparecem */
+  F.zerar(); F.abre();
+  var achou = false;
+  document.querySelectorAll('select').forEach(function (e) {
+    var lb = e.parentNode.querySelector('label.lb');
+    if (lb && lb.textContent.indexOf('Quando avisar') === 0)
+      achou = [].map.call(e.options, function (o) { return o.value }).join('|') === 'Selecione…|Sim, na primeira mensagem|Só quando o paciente perguntar|Não se aplica a esta unidade';
+  });
+  ok('T19e bloco 8 e lista com 3 opcoes', achou);
+}
+
 window.BATERIA = function () {
-  var F = ferramentas('hawki_onb_ess');
-  var cfg = { KEYLS: 'hawki_onb_ess', essenciais: 64, secoes: 14, vu: 23,
+  var guard = guardaChaves();
+  var F = ferramentas(KEY);
+  /* v3 (15/12/2026): 64 + 7 essenciais novas = 71; 23 + 8 perguntas que
+     variam por unidade = 31 */
+  var cfg = { KEYLS: KEY, essenciais: 71, secoes: 14, vu: 31,
               secUni: 'Unidades', sUni: 's1', kNomeU: 's1_r',
               perguntaVU: 'Tabela de valores', perguntaVU2: 'Número que será conectado',
               temPergUnidade: true };
@@ -177,14 +257,17 @@ window.BATERIA = function () {
   F.ok('T16b renomear a unidade nao desfaz a marcacao', JSON.stringify(get(kProf)) === '["1"]' && md().indexOf('Beta Renomeada') > 0);
   F.abre(); clicaRemover('Unidades', 1); build(); refresh();
   F.ok('T16c remover a unidade marcada limpa a marcacao', JSON.stringify(get(kProf)) === '[]', JSON.stringify(get(kProf)));
-  F.zerar(); F.restaura();
+  isolamento(F, 'hawki_onb_ess');
+  versaoV3(F);
+  F.zerar(); F.restaura(); guard.devolve();
   return F.fim();
 };
 
 window.BATERIA_EXTRAS = function () {
-  var F = ferramentas('hawki_onb_extras');
+  var guard = guardaChaves();
+  var F = ferramentas(KEY);
   /* 18 campos b:1, menos o nome da unidade (mu:1), que some com uma unidade só */
-  var cfg = { KEYLS: 'hawki_onb_extras', essenciais: 17, secoes: 12, vu: 33,
+  var cfg = { KEYLS: KEY, essenciais: 17, secoes: 12, vu: 33,
               secUni: 'Unidades', sUni: 's1', kNomeU: 's1_r',
               perguntaVU: 'Por qual número esse disparo deve sair',
               perguntaVU2: 'Quantos pacientes novos chamam por mês hoje',
@@ -199,7 +282,8 @@ window.BATERIA_EXTRAS = function () {
   temSecUni = false;
   document.querySelectorAll('.bt h2').forEach(function (h) { if (h.textContent === 'Unidades') temSecUni = true });
   F.ok('T17b com 2 unidades a secao Unidades aparece', temSecUni);
-  F.zerar(); F.restaura();
+  isolamento(F, 'hawki_onb_extras');
+  F.zerar(); F.restaura(); guard.devolve();
   return F.fim();
 };
 

@@ -338,15 +338,31 @@ var S=[
 ];
 
 /* ===== motor ===== */
-var KEY='hawki_onb_extras';
-var state={};
-try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
-if(!state.v) state={v:2,a:{},rep:{},open:{},vu:{}};
-if(!state.a) state.a={};
-if(!state.rep) state.rep={};
-if(!state.open) state.open={};
-if(!state.vu) state.vu={};
-state.v=2;
+/* Rascunho UM POR CONVITE (correção de 15/12/2026). A chave era fixa
+   ('hawki_onb_extras'): quem abria o link de uma clínica num navegador que já
+   tinha preenchido o de outra via as respostas da outra e podia ENVIÁ-LAS
+   como se fossem suas. Agora:
+   . cada convite tem a sua chave: hawki_onb_extras_<convite>;
+   . o rascunho carimba o convite (state.convite) e, se não bater, é descartado;
+   . o rascunho antigo, de chave fixa, NUNCA é lido: ele não guarda de qual
+     convite veio, então não existe vínculo comprovado com nenhum. */
+var KEY_BASE='hawki_onb_extras';
+function chaveDe(cod){ return cod ? KEY_BASE+'_'+encodeURIComponent(cod) : KEY_BASE+'@sem-convite' }
+var KEY=chaveDe(convite());
+function carregaRascunho(){
+  var s;
+  try{ s=JSON.parse(localStorage.getItem(KEY)||'{}')||{} }catch(e){ s={} }
+  if(typeof s!=='object' || (s.convite!==undefined && s.convite!==convite())) s={};
+  if(!s.v) s={v:2,a:{},rep:{},open:{},vu:{}};
+  if(!s.a) s.a={};
+  if(!s.rep) s.rep={};
+  if(!s.open) s.open={};
+  if(!s.vu) s.vu={};
+  s.v=2;
+  s.convite=convite();
+  return s;
+}
+var state=carregaRascunho();
 
 var root=document.getElementById('form');
 function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e}
@@ -804,7 +820,7 @@ document.getElementById('bJson').onclick=function(){ dl(nomeArq()+'.json',JSON.s
 document.getElementById('bExpand').onclick=function(){ S.forEach(function(s,i){state.open['s'+i]=true}); save(); build(); refresh() };
 document.getElementById('bCollapse').onclick=function(){ state.open={}; save(); build(); refresh() };
 document.getElementById('bClear').onclick=function(){
-  if(confirm('Apagar todas as respostas deste navegador?')){ state={v:2,a:{},rep:{},open:{},vu:{}}; try{localStorage.removeItem(KEY)}catch(e){} build(); refresh() }
+  if(confirm('Apagar todas as respostas deste navegador?')){ state={v:2,a:{},rep:{},open:{},vu:{},convite:convite()}; try{localStorage.removeItem(KEY)}catch(e){} build(); refresh() }
 };
 
 build(); refresh();

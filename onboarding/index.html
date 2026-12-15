@@ -261,25 +261,31 @@ var S=[
  ['Endereço completo: rua, número, complemento, piso ou sala, bairro e CEP','l',{b:1,h:'Se o Google Maps mostrar diferente do que está na placa, escreva o que o paciente deve receber.'}],
  ['Link do Google Maps desta unidade','t',{b:1}],
  ['WhatsApp ou telefone desta unidade','t',{b:1}],
- ['Horário de funcionamento de segunda a domingo, com o almoço de cada dia','l',{b:1,h:'Dia por dia. Exemplo: seg a qui 9h às 19h, almoço 12h às 13h; sex 9h às 17h; sáb 8h às 12h; dom fechado.'}],
+ ['Horário de funcionamento de segunda a domingo, com o almoço de cada dia','l',{b:1,h:'Dia por dia. Exemplo: seg a qui 9h às 19h, almoço 12h às 13h; sex 9h às 17h; sáb 8h às 12h; dom fechado. Se abre só em alguns sábados, diga quando. Bloqueie na agenda os sábados em que não haverá atendimento.'}],
  ['Dias que fecham por rotina, mesmo com a agenda do sistema aberta','t',{b:2,h:'Exemplo: toda segunda as doutoras estão em curso.'}],
- ['Esta unidade tem tabela de preços própria?','y',{b:1}]
+ ['Esta unidade tem tabela de preços própria?','y',{b:1}],
+ ['Datas em que esta unidade fecha nos próximos 90 dias: recesso, feriado e emenda','l',{b:1,h:'Escreva o último dia de atendimento e o dia da volta. Se não houver, escreva nenhuma.'}]
 ]},
 
 {et:1,t:'Sistema de gestão e acesso',d:'A Sofia marca dentro do seu sistema. Sem acesso com a permissão certa ela conversa bem e não marca nada.',q:[
  ['Qual sistema de gestão e agenda vocês usam','t',{vu:1,b:1,h:'Exemplo: Clinicorp, Feegow, Simples Dental, Controle Odonto, Zenfisio, Prontuário Verde, SoftClinica, agenda no papel.'}],
  ['Foi criado um usuário para a Sofia com permissão de criar, cancelar e remarcar consulta? Quem é o administrador que criou','l',{vu:1,b:1,h:'Usuário só de atendente não cancela nem remarca, e isso derruba a entrega inteira.'}],
  ['Como vamos receber essa credencial','s',{b:1,o:['Link de senha temporária','Por ligação com a equipe','Cofre de senhas','Combino com a equipe'],h:'Nunca mande senha no grupo.'}],
- ['Existe no sistema uma categoria ou tipo de agendamento para a Sofia usar? Quem cria','l',{vu:1,b:1,h:'Sem a categoria certa o sistema recusa o agendamento.'}],
- ['Há migração de sistema prevista nos próximos 90 dias?','y',{b:1,h:'Trocar de sistema no meio exige integração nova e prazo novo.'}]
+ ['Nome exato da categoria de agendamento que a Sofia vai usar, e quem cria','l',{vu:1,b:1,h:'Sem a categoria certa o sistema recusa o agendamento.'}],
+ ['Há migração de sistema prevista nos próximos 90 dias?','y',{b:1,h:'Trocar de sistema no meio exige integração nova e prazo novo.'}],
+ ['A agenda dos próximos 60 dias já está aberta no sistema, com folgas e férias bloqueadas?','s',{vu:1,b:1,o:['Sim','Ainda não','Não sei']}],
+ ['O sistema precisa de alguma liberação para a Sofia marcar consultas? Em quais unidades e com quais profissionais a liberação já foi feita?','l',{vu:1,b:2,h:'Se não souber, escreva não sei e a gente confere junto.'}]
 ]},
 
 {et:1,t:'Número de WhatsApp',d:'É o ponto mais frágil da operação. Se cada unidade tem o seu número, marque diferente por unidade.',q:[
  ['Número que será conectado à Sofia','t',{vu:1,b:1}],
  ['Esse é o mesmo número que recebe os anúncios?','y',{vu:1,b:1}],
- ['Quem fica com o aparelho, vai ler o código de conexão, e em qual dia','l',{vu:1,b:1,h:'O aparelho precisa ficar ligado na internet. Se desligar, a Sofia cai.'}],
+ ['Nome de quem fica com o aparelho e vai ler o código, com dia e hora','l',{vu:1,b:1,h:'O aparelho precisa ficar ligado na internet. Se desligar, a Sofia cai.'}],
  ['Em qual horário ela deve responder','s',{vu:1,b:1,o:['24 horas, todos os dias','Só fora do horário da recepção','Só no horário comercial']}],
- ['Esse número já foi banido ou restringido pelo WhatsApp alguma vez?','y',{vu:1,b:2}]
+ ['Esse número já foi banido ou restringido pelo WhatsApp alguma vez?','y',{vu:1,b:2}],
+ ['Esse número tem mensagem automática de saudação ou de ausência ligada?','s',{vu:1,b:1,o:['Não','Sim, vamos desligar antes de conectar','Não sei'],h:'Com a pausa automática ligada, essa mensagem pode pausar a Sofia na conversa.'}],
+ ['Outro sistema envia mensagem por esse número, como lembrete, confirmação ou campanha? Qual?','l',{vu:1,b:1,h:'Se não houver, escreva nenhum. Com a pausa automática ligada, essas mensagens podem pausar a Sofia na conversa.'}],
+ ['Quem já é paciente vai falar com a Sofia? Por este número ou por outro? Qual?','l',{vu:1,b:1,h:'Separar evita que paciente antigo entre na conversa de venda.'}]
 ]},
 
 {et:1,t:'Profissionais e agendas',d:'Uma ficha por profissional que recebe paciente. Este é o bloco que mais gera erro quando vem incompleto: horário que não está aqui não existe para a Sofia.',rep:{label:'Profissional'},q:[
@@ -289,7 +295,8 @@ var S=[
  ['Faz avaliação de primeira vez?','y',{b:1}],
  ['Grade: para cada dia da semana, hora de início, hora de fim e almoço','l',{b:1,h:'Dia por dia, e diga os dias em que não atende. Exemplo: seg 9h às 18h com almoço 12h30 às 13h30; ter não atende; qua 14h às 20h.'}],
  ['Duração de cada tipo de atendimento','t',{b:1,h:'Exemplo: avaliação 45 min, retorno 30 min, procedimento 1h.'}],
- ['A Sofia pode oferecer essa pessoa?','s',{b:1,o:['Sim, normalmente','Só quando o paciente pedir pelo nome','Nunca oferecer']}]
+ ['A Sofia pode oferecer essa pessoa?','s',{b:1,o:['Sim, normalmente','Só quando o paciente pedir pelo nome','Nunca oferecer']}],
+ ['Se o paciente pedir por esta pessoa e a Sofia não puder oferecer, o que ela responde?','l',{b:2,h:'Exemplo: passa para a equipe, ou oferece avaliação com outro profissional.'}]
 ]},
 
 {et:2,t:'O que vocês fazem e o que não fazem',d:'O que ela pode oferecer, e onde ela precisa parar.',q:[
@@ -312,7 +319,7 @@ var S=[
 {et:2,t:'Convênio',d:'Em quase toda conta esta é a pergunta número um de quem vem do anúncio.',q:[
  ['A clínica aceita convênio? Se sim, quais e para quais procedimentos','l',{vu:1,b:1,h:'Diga se o plano é médico ou odontológico. O paciente confunde os dois.'}],
  ['Frase exata para quem tem um convênio que vocês não aceitam','l',{b:1}],
- ['Avisar na primeira mensagem que atendem somente particular?','y',{vu:1,b:1,h:'Avisar cedo economiza conversa, mas derruba parte dos agendamentos. A decisão é sua.'}]
+ ['Quando avisar que atendem somente particular?','s',{vu:1,b:1,o:['Sim, na primeira mensagem','Só quando o paciente perguntar','Não se aplica a esta unidade'],h:'Se for na primeira mensagem, inclua a frase no texto de abertura. Avisar cedo economiza conversa, mas derruba parte dos agendamentos. A decisão é sua.'}]
 ]},
 
 {et:2,t:'Jeito de falar e os textos que resolvem 80%',d:'O que você escrever aqui entra palavra por palavra. Essas quatro respostas cobrem a maior parte do que o paciente pergunta.',q:[
@@ -323,20 +330,23 @@ var S=[
  ['Resposta para quanto custa','l',{b:1}],
  ['Resposta para aceita convênio','l',{b:1}],
  ['Resposta para onde fica a clínica','l',{vu:1,b:1}],
- ['Texto de confirmação depois de agendar, com data, hora, endereço e o que levar','l',{vu:1,b:1}]
+ ['Texto de confirmação depois de agendar, com data, hora, endereço e o que levar','l',{vu:1,b:1,h:'Com mais de uma unidade, escreva [endereço da unidade] em vez do endereço fixo.'}]
 ]},
 
 {et:2,t:'Quem assume e quem não é paciente',d:'Evita a Sofia escrevendo por cima da recepção e fornecedor entrando no funil de venda.',q:[
  ['Quando alguém da equipe responde pelo mesmo número, o que ela faz','s',{b:1,o:['Para e não volta mais naquela conversa','Para e volta se o paciente escrever depois','Continua junto']}],
- ['Em que situações ela deve chamar a equipe, e quem recebe esse chamado','l',{vu:1,b:1}],
- ['Telefones que ela nunca deve responder','l',{vu:1,b:1,h:'Equipe, laboratório, fornecedor, contador, número pessoal dos sócios, família. Nome e número de cada um.'}],
- ['A recepção marca direto no sistema? Todo agendamento feito à mão vai ser lançado lá?','l',{vu:1,b:1,h:'Agendamento que não está no sistema ela não enxerga: oferece o horário de novo e manda lembrete errado.'}]
+ ['Quando a Sofia deve chamar a equipe?','l',{vu:1,b:1}],
+ ['Telefones que ela nunca deve responder','l',{vu:1,b:1,h:'Equipe, laboratório, fornecedor, contador, número pessoal dos sócios, família. Escreva nome e número de cada um. Só a categoria, como fornecedor, não basta. Se não houver, escreva nenhum.'}],
+ ['A recepção marca direto no sistema? Todo agendamento feito à mão vai ser lançado lá?','l',{vu:1,b:1,h:'Agendamento que não está no sistema ela não enxerga: oferece o horário de novo e manda lembrete errado.'}],
+ ['Quem recebe o chamado da Sofia em cada unidade: nome e WhatsApp','l',{vu:1,b:1}],
+ ['Qual mensagem a clínica aprova para dor ou urgência quando a equipe estiver fechada?','l',{vu:1,b:1,h:'Informe o horário de retorno e a orientação aprovada pela clínica para casos graves.'}]
 ]},
 
 {et:2,t:'Lembrete e follow-up',d:'Só o essencial. Os textos nós escrevemos e você aprova.',q:[
- ['Lembrete de consulta: quantas horas antes e a que hora do dia','t',{b:1,h:'Lembrete 3 horas antes de uma consulta das 8h sai às 5h da manhã. Diga o horário que vocês querem.'}],
+ ['Lembrete de consulta: quantas horas antes e a que hora do dia','t',{b:1,h:'Para consulta cedo, o lembrete de 3 horas cairia de madrugada. Diga se ele sai mais tarde ou se fica só o de 24 horas.'}],
  ['O lembrete vale para quem','s',{b:1,o:['Todos os pacientes agendados no sistema','Somente quem conversou com a Sofia','Somente avaliações novas','Não quero lembrete']}],
- ['Horário em que ela nunca pode enviar nada','t',{b:2}]
+ ['Horário em que ela nunca pode enviar nada','t',{b:2}],
+ ['Quando o paciente confirma pela Sofia, quem marca a consulta como confirmada no sistema?','t',{vu:1,b:2,h:'Nem todo sistema permite que a Sofia faça essa marcação sozinha.'}]
 ]},
 
 {et:3,t:'Padrão da casa',d:'São as regras que usamos em todas as contas e que funcionam na maioria dos casos. Leia e marque só o que for diferente na sua clínica.',pd:1,q:[
@@ -361,7 +371,7 @@ var S=[
  ['Quando a equipe assume, ela para naquela conversa e só volta se o paciente escrever de novo depois de 12 horas.','p',{}],
  ['Chama a equipe quando o paciente reclama, cobra, fala de valor fora da tabela ou pede algo que ela não resolve.','p',{}],
  ['Marca etiqueta de agendou, pediu valor, convênio e não quis.','p',{}],
- ['Nunca envia chave PIX nem link de pagamento.','p',{}],
+ ['PIX, boleto e link de pagamento seguem a resposta do bloco Preço e pagamento.','p',{}],
  ['Não responde contatos marcados como equipe, fornecedor ou laboratório.','p',{}],
  ['Li os padrões acima e confirmo todos, com as exceções que escrevi.','c',{b:1}]
 ]},
@@ -380,23 +390,40 @@ var S=[
 ]},
 
 {et:3,t:'Teste e aceite',d:'Combinado antes, o aceite é rápido. Combinado depois, vira discussão.',q:[
- ['Liste dez conversas que a Sofia precisa resolver bem para você considerar o projeto aceito','l',{b:1,h:'Escreva como o paciente escreveria. Exemplo: quanto custa o implante; aceita Unimed; tem horário sábado de manhã; quero remarcar.'}],
+ ['Liste dez conversas que a Sofia precisa resolver bem para você considerar o projeto aceito','l',{b:1,h:'Escreva como o paciente escreveria. Exemplo: quanto custa o implante; aceita Unimed; tem horário sábado de manhã; quero remarcar. Se vocês não informam valores pelo WhatsApp, digam qual resposta a Sofia deve usar e qual próximo passo oferecer.'}],
  ['Quem da clínica vai testar, e podemos testar em um número de teste antes de ligar no número real?','l',{b:1}],
- ['Alguém da clínica vai mexer na configuração da Sofia depois de pronta?','s',{b:2,o:['Não, só a Hawki','Sim, mas avisa antes','Sim, livremente']}]
+ ['Alguém da clínica vai mexer na configuração da Sofia depois de pronta?','s',{b:2,o:['Não, só a Hawki','Sim, mas avisa antes','Sim, livremente']}],
+ ['Ficou combinado na venda algo que não aparece neste formulário? O quê?','l',{b:2,h:'A Hawki vai conferir os combinados antes de incluí-los no atendimento.'}]
 ]}
 
 ];
 
 /* ===== motor ===== */
-var KEY='hawki_onb_ess';
-var state={};
-try{ state=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){ state={} }
-if(!state.v) state={v:2,a:{},rep:{},open:{},vu:{}};
-if(!state.a) state.a={};
-if(!state.rep) state.rep={};
-if(!state.open) state.open={};
-if(!state.vu) state.vu={};
-state.v=2;
+/* Rascunho UM POR CONVITE (correção de 15/12/2026). A chave era fixa
+   ('hawki_onb_ess'): quem abria o link de uma clínica num navegador que já
+   tinha preenchido o de outra via as respostas da outra e podia ENVIÁ-LAS
+   como se fossem suas. Agora:
+   . cada convite tem a sua chave: hawki_onb_ess_<convite>;
+   . o rascunho carimba o convite (state.convite) e, se não bater, é descartado;
+   . o rascunho antigo, de chave fixa, NUNCA é lido: ele não guarda de qual
+     convite veio, então não existe vínculo comprovado com nenhum. */
+var KEY_BASE='hawki_onb_ess';
+function chaveDe(cod){ return cod ? KEY_BASE+'_'+encodeURIComponent(cod) : KEY_BASE+'@sem-convite' }
+var KEY=chaveDe(convite());
+function carregaRascunho(){
+  var s;
+  try{ s=JSON.parse(localStorage.getItem(KEY)||'{}')||{} }catch(e){ s={} }
+  if(typeof s!=='object' || (s.convite!==undefined && s.convite!==convite())) s={};
+  if(!s.v) s={v:2,a:{},rep:{},open:{},vu:{}};
+  if(!s.a) s.a={};
+  if(!s.rep) s.rep={};
+  if(!s.open) s.open={};
+  if(!s.vu) s.vu={};
+  s.v=2;
+  s.convite=convite();
+  return s;
+}
+var state=carregaRascunho();
 
 var root=document.getElementById('form');
 function el(t,c,h){var e=document.createElement(t); if(c)e.className=c; if(h!==undefined)e.innerHTML=h; return e}
@@ -794,7 +821,7 @@ function pacote(){
     qtd_unidades: nUni(),
     faltam_essenciais: FALTAM.b,
     faltam_depois: FALTAM.c,
-    versao_form: 'essencial-v2',
+    versao_form: 'essencial-v3',
     respostas: state.a,
     varia_por_unidade: state.vu,
     repeticoes: state.rep,
@@ -854,7 +881,7 @@ document.getElementById('bJson').onclick=function(){ dl(nomeArq()+'.json',JSON.s
 document.getElementById('bExpand').onclick=function(){ S.forEach(function(s,i){state.open['s'+i]=true}); save(); build(); refresh() };
 document.getElementById('bCollapse').onclick=function(){ state.open={}; save(); build(); refresh() };
 document.getElementById('bClear').onclick=function(){
-  if(confirm('Apagar todas as respostas deste navegador?')){ state={v:2,a:{},rep:{},open:{},vu:{}}; try{localStorage.removeItem(KEY)}catch(e){} build(); refresh() }
+  if(confirm('Apagar todas as respostas deste navegador?')){ state={v:2,a:{},rep:{},open:{},vu:{},convite:convite()}; try{localStorage.removeItem(KEY)}catch(e){} build(); refresh() }
 };
 
 build(); refresh();
