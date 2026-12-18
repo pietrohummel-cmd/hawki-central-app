@@ -206,7 +206,7 @@ function versaoV3(F) {
   var ok = F.ok;
   function ultima(titulo) { var r = null; S.forEach(function (s) { if (s.t.indexOf(titulo) === 0) r = s.q[s.q.length - 1][0] }); return r }
   function pos(titulo, prefixo) { var r = -1; S.forEach(function (s) { if (s.t.indexOf(titulo) === 0) s.q.forEach(function (q, i) { if (q[0].indexOf(prefixo) === 0) r = i }) }); return r }
-  ok('T19 versao_form essencial-v3', pacote().versao_form === 'essencial-v3', pacote().versao_form);
+  ok('T19 versao_form essencial-v4', pacote().versao_form === 'essencial-v4', pacote().versao_form);
   /* posições antigas não mudaram (a resposta é guardada pela posição) */
   ok('T19b posicoes antigas intactas',
      pos('Unidades', 'Esta unidade tem tabela') === 7 && pos('Sistema', 'Há migração') === 4 &&
@@ -235,12 +235,58 @@ function versaoV3(F) {
   ok('T19e bloco 8 e lista com 3 opcoes', achou);
 }
 
+/* pedido de 18/12: ficha repetível (r>0) totalmente vazia não conta, não vai no
+   resumo/envio e some no Enviar sem mexer nas respostas da ficha 1 */
+function fichaVazia20(F) {
+  var ok = F.ok;
+  var siU = -1, siP = -1;
+  S.forEach(function (s, i) { if (s.uni) siU = i; if (s.rep && s.t.indexOf('Profissionais') === 0) siP = i });
+  function botao(txt) { var b = null; document.querySelectorAll('button').forEach(function (x) { if (x.textContent === txt) b = x }); return b }
+  function r0() { var o = {}; Object.keys(state.a).forEach(function (k) { if (/^s\d+_r0_q/.test(k)) o[k] = state.a[k] }); return JSON.stringify(o) }
+  var confOrig = window.confirm; window.confirm = function () { return true };
+  F.zerar(); F.abre();
+  ok('T20a botao Adicionar outra unidade (outro endereço)', !!botao('Adicionar outra unidade (outro endereço)'));
+  ok('T20b botao Adicionar outro profissional', !!botao('Adicionar outro profissional'));
+  F.selQtd('1');
+  state.a['s0_q0'] = 'TESTE Clinica';
+  state.a['s' + siU + '_r0_q0'] = 'Alfa'; state.a['s' + siU + '_r0_q2'] = 'Rua A, 1';
+  state.a['s' + siP + '_r0_q0'] = 'Dra. Um'; state.a['s' + siP + '_r0_q1'] = 'Implante';
+  build(); refresh();
+  var base = FALTAM.b, baseTot = FALTAM.t, mdBase = md(), antes = r0();
+  botao('Adicionar outra unidade (outro endereço)').click();
+  botao('Adicionar outro profissional').click();
+  ok('T20c Unidade 2 e Profissional 2 abriram', repCount(siU) === 2 && repCount(siP) === 2, repCount(siU) + '/' + repCount(siP));
+  ok('T20d ficha vazia nao conta como pendencia', FALTAM.b === base && FALTAM.t === baseTot, base + '/' + baseTot + ' -> ' + FALTAM.b + '/' + FALTAM.t);
+  var m = md();
+  ok('T20e ficha vazia nao entra no resumo nem nas pendencias', m.indexOf('Unidade 2') < 0 && m.indexOf('Profissional 2') < 0 && m.split('## Pend')[1] === mdBase.split('## Pend')[1]);
+  enviar(); enviando = false;
+  ok('T20g Enviar removeu as fichas vazias', repCount(siU) === 1 && repCount(siP) === 1, repCount(siU) + '/' + repCount(siP));
+  ok('T20h respostas da ficha 1 intactas', r0() === antes);
+  ok('T20i pacote de envio sem ficha 2', pacote().qtd_unidades === 1 && pacote().unidades.length === 1 && !('s' + siU + '_r1_q0' in pacote().respostas));
+  /* ficha do meio vazia, a da frente preenchida: a vazia sai e a outra sobe um lugar */
+  F.zerar(); F.selQtd('1');
+  state.a['s' + siU + '_r0_q0'] = 'Alfa'; state.a['s' + siU + '_r2_q0'] = 'Gama'; state.rep['s' + siU] = 3;
+  state.a['s' + siP + '_r0_q0'] = 'Dra. Um'; state.a['s' + siP + '_r1_q0'] = 'Dr. Dois'; state.rep['s' + siP] = 3;
+  build(); refresh(); var a2 = r0();
+  enviar(); enviando = false;
+  ok('T20j unidade vazia do meio sai, a seguinte sobe', repCount(siU) === 2 && state.a['s' + siU + '_r1_q0'] === 'Gama' && !('s' + siU + '_r2_q0' in state.a));
+  ok('T20k profissional vazio do fim sai, o preenchido fica', repCount(siP) === 2 && state.a['s' + siP + '_r1_q0'] === 'Dr. Dois');
+  ok('T20l ficha 1 intacta depois da remocao do meio', r0() === a2);
+  /* quem declarou 2 unidades: a Unidade 2 vazia continua pendente e nao e removida */
+  F.zerar(); F.selQtd('2'); state.a['s' + siU + '_r0_q0'] = 'Alfa'; build(); refresh();
+  var t2 = FALTAM.b; enviar(); enviando = false;
+  ok('T20m declarou 2 unidades: Unidade 2 vazia continua valendo', repCount(siU) === 2 && t2 > base, repCount(siU) + ' pend ' + t2);
+  window.confirm = confOrig;
+}
+
 window.BATERIA = function () {
   var guard = guardaChaves();
   var F = ferramentas(KEY);
-  /* v3 (15/12/2026): 64 + 7 essenciais novas = 71; 23 + 8 perguntas que
+  /* v4 (18/12/2026): "Escreva as perguntas que seus pacientes mais fazem" passou
+     de b:1 para b:2, então 71 - 1 = 70.
+     v3 (15/12/2026): 64 + 7 essenciais novas = 71; 23 + 8 perguntas que
      variam por unidade = 31 */
-  var cfg = { KEYLS: KEY, essenciais: 71, secoes: 14, vu: 31,
+  var cfg = { KEYLS: KEY, essenciais: 70, secoes: 14, vu: 31,
               secUni: 'Unidades', sUni: 's1', kNomeU: 's1_r',
               perguntaVU: 'Tabela de valores', perguntaVU2: 'Número que será conectado',
               temPergUnidade: true };
@@ -259,6 +305,7 @@ window.BATERIA = function () {
   F.ok('T16c remover a unidade marcada limpa a marcacao', JSON.stringify(get(kProf)) === '[]', JSON.stringify(get(kProf)));
   isolamento(F, 'hawki_onb_ess');
   versaoV3(F);
+  fichaVazia20(F);
   F.zerar(); F.restaura(); guard.devolve();
   return F.fim();
 };

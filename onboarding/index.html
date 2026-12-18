@@ -251,12 +251,12 @@ var S=[
 {et:1,t:'A clínica e quem decide',d:'Para sabermos com quem falar e quem bate o martelo.',q:[
  ['Nome da clínica, como o paciente a conhece','t',{b:1}],
  ['Ponto focal do projeto: quem decide e responde por vocês (nome e WhatsApp)','l',{b:1,h:'Uma pessoa só. É a resposta dela que vale.'}],
- ['Quem recebe aviso técnico, por exemplo se o WhatsApp cair (nome e WhatsApp)','l',{b:1}],
- ['Quantas unidades a clínica tem','s',{b:1,qtd:1,o:['1','2','3','4 ou mais']}]
+ ['Quem recebe aviso técnico, por exemplo se o WhatsApp cair (nome e WhatsApp)','l',{b:1,h:'Um celular de uma pessoa, diferente do número que vai ser conectado à Sofia.'}],
+ ['Quantas unidades a clínica tem','s',{b:1,qtd:1,h:'O endereço de cada unidade vem no bloco seguinte, Unidades.',o:['1','2','3','4 ou mais']}]
 ]},
 
-{et:1,t:'Unidades',d:'Uma ficha por unidade. Se são duas portas, são duas fichas. Daí para frente, tudo que é igual nas duas você responde uma vez só.',uni:1,rep:{label:'Unidade'},q:[
- ['Nome desta unidade, como o paciente a chama','t',{b:1}],
+{et:1,t:'Unidades',d:'O endereço, o telefone e o horário de cada unidade ficam aqui. Com uma unidade só, preencha só a Unidade 1. Se são duas portas, são duas fichas. Daí para frente, tudo que é igual nas duas você responde uma vez só.',uni:1,rep:{label:'Unidade'},q:[
+ ['Nome desta unidade, como o paciente a chama','t',{b:1,h:'O nome que o paciente fala, por exemplo Oral Unic Itu. Não precisa da razão social.'}],
  ['Cidade e estado','t',{b:1,h:'Usamos para acertar o fuso. Fuso errado faz ela oferecer horário já vencido.'}],
  ['Endereço completo: rua, número, complemento, piso ou sala, bairro e CEP','l',{b:1,h:'Se o Google Maps mostrar diferente do que está na placa, escreva o que o paciente deve receber.'}],
  ['Link do Google Maps desta unidade','t',{b:1}],
@@ -269,9 +269,9 @@ var S=[
 
 {et:1,t:'Sistema de gestão e acesso',d:'A Sofia marca dentro do seu sistema. Sem acesso com a permissão certa ela conversa bem e não marca nada.',q:[
  ['Qual sistema de gestão e agenda vocês usam','t',{vu:1,b:1,h:'Exemplo: Clinicorp, Feegow, Simples Dental, Controle Odonto, Zenfisio, Prontuário Verde, SoftClinica, agenda no papel.'}],
- ['Foi criado um usuário para a Sofia com permissão de criar, cancelar e remarcar consulta? Quem é o administrador que criou','l',{vu:1,b:1,h:'Usuário só de atendente não cancela nem remarca, e isso derruba a entrega inteira.'}],
+ ['Foi criado um usuário para a Sofia com permissão de criar, cancelar e remarcar consulta? Quem é o administrador que criou','l',{vu:1,b:1,h:'Usuário só de atendente não cancela nem remarca, e isso derruba a entrega inteira. Se ainda não criou, escreva \'vamos criar\' e a gente passa os dados que o sistema pedir.'}],
  ['Como vamos receber essa credencial','s',{b:1,o:['Link de senha temporária','Por ligação com a equipe','Cofre de senhas','Combino com a equipe'],h:'Nunca mande senha no grupo.'}],
- ['Nome exato da categoria de agendamento que a Sofia vai usar, e quem cria','l',{vu:1,b:1,h:'Sem a categoria certa o sistema recusa o agendamento.'}],
+ ['Quando a recepção marca uma avaliação no sistema, que tipo de agendamento ela escolhe? E quem cria, se ainda não existir','l',{vu:1,b:1,h:'Exemplo: Avaliação, Primeira consulta. Sem o tipo certo o sistema recusa o agendamento.'}],
  ['Há migração de sistema prevista nos próximos 90 dias?','y',{b:1,h:'Trocar de sistema no meio exige integração nova e prazo novo.'}],
  ['A agenda dos próximos 60 dias já está aberta no sistema, com folgas e férias bloqueadas?','s',{vu:1,b:1,o:['Sim','Ainda não','Não sei']}],
  ['O sistema precisa de alguma liberação para a Sofia marcar consultas? Em quais unidades e com quais profissionais a liberação já foi feita?','l',{vu:1,b:2,h:'Se não souber, escreva não sei e a gente confere junto.'}]
@@ -285,7 +285,7 @@ var S=[
  ['Esse número já foi banido ou restringido pelo WhatsApp alguma vez?','y',{vu:1,b:2}],
  ['Esse número tem mensagem automática de saudação ou de ausência ligada?','s',{vu:1,b:1,o:['Não','Sim, vamos desligar antes de conectar','Não sei'],h:'Com a pausa automática ligada, essa mensagem pode pausar a Sofia na conversa.'}],
  ['Outro sistema envia mensagem por esse número, como lembrete, confirmação ou campanha? Qual?','l',{vu:1,b:1,h:'Se não houver, escreva nenhum. Com a pausa automática ligada, essas mensagens podem pausar a Sofia na conversa.'}],
- ['Quem já é paciente vai falar com a Sofia? Por este número ou por outro? Qual?','l',{vu:1,b:1,h:'Separar evita que paciente antigo entre na conversa de venda.'}]
+ ['Quem já é paciente vai falar com a Sofia? Por este número ou por outro? Qual?','l',{vu:1,b:1,h:'Responda: paciente em tratamento fala por este número ou por outro? Se depende do assunto, diga qual assunto vai para qual número.'}]
 ]},
 
 {et:1,t:'Profissionais e agendas',d:'Uma ficha por profissional que recebe paciente. Este é o bloco que mais gera erro quando vem incompleto: horário que não está aqui não existe para a Sofia.',rep:{label:'Profissional'},q:[
@@ -310,10 +310,10 @@ var S=[
 {et:2,t:'Preço e pagamento',d:'Valor errado e promoção vencida são as queixas mais caras. Só entra o que estiver aqui.',q:[
  ['A Sofia pode dizer valor?','s',{b:1,o:['Nunca, valor só na clínica','Só o valor da avaliação','Faixa aproximada','Sim, o valor cheio']}],
  ['Tabela de valores que ela pode usar, serviço por serviço','l',{vu:1,b:1,h:'Se alguma unidade tem preço diferente, escreva separado. Preço de unidade errada é o erro mais comum.'}],
- ['A primeira avaliação tem custo? Qual termo usar e qual é proibido','l',{vu:1,b:1,h:'Exemplo: dizer sem custo, nunca dizer gratuito nem promoção.'}],
+ ['A primeira avaliação tem custo? Qual termo usar e qual é proibido','l',{vu:1,b:1,h:'Responda as duas partes: tem custo? Com que frase a Sofia fala disso? Exemplo: sem custo; nunca dizer gratuito nem promoção.'}],
  ['Formas de pagamento, parcelamento máximo e entrada mínima','l',{vu:1,b:1}],
  ['Promoções e condições vigentes, e até que data valem','l',{vu:1,b:1,h:'Ela não descobre sozinha quando muda. Até ser avisada, repete o preço antigo.'}],
- ['Ela pode enviar chave PIX, boleto ou link de pagamento?','s',{b:2,o:['Não, nada disso','Só link oficial da clínica','Sim']}]
+ ['Ela pode enviar chave PIX, boleto ou link de pagamento?','s',{b:2,h:'Se a Sofia não fala de valor, normalmente a resposta é Não, nada disso.',o:['Não, nada disso','Só link oficial da clínica','Sim']}]
 ]},
 
 {et:2,t:'Convênio',d:'Em quase toda conta esta é a pergunta número um de quem vem do anúncio.',q:[
@@ -326,26 +326,26 @@ var S=[
  ['Tom da comunicação','r',{b:1,o:['Formal','Profissional e acolhedor','Informal moderado','Bem informal e próximo']}],
  ['Emojis e como ela chama o paciente','l',{b:1,h:'Exemplo: no máximo 1 emoji por mensagem, tratar por você, nunca por senhora.'}],
  ['Palavras e expressões proibidas','t',{b:2}],
- ['Texto exato da primeira mensagem que o paciente recebe','l',{b:1}],
+ ['Texto exato da primeira mensagem que o paciente recebe','l',{b:1,h:'Se preferir, escreva \'Hawki sugere\' e mandamos um texto para vocês aprovarem.'}],
  ['Resposta para quanto custa','l',{b:1}],
  ['Resposta para aceita convênio','l',{b:1}],
- ['Resposta para onde fica a clínica','l',{vu:1,b:1}],
- ['Texto de confirmação depois de agendar, com data, hora, endereço e o que levar','l',{vu:1,b:1,h:'Com mais de uma unidade, escreva [endereço da unidade] em vez do endereço fixo.'}]
+ ['Resposta para onde fica a clínica','l',{vu:1,b:1,h:'Se preferir, escreva \'Hawki sugere\' e mandamos um texto para vocês aprovarem.'}],
+ ['Texto de confirmação depois de agendar, com data, hora, endereço e o que levar','l',{vu:1,b:1,h:'Com mais de uma unidade, escreva [endereço da unidade] em vez do endereço fixo. Se preferir, escreva \'Hawki sugere\' e mandamos um texto para vocês aprovarem.'}]
 ]},
 
 {et:2,t:'Quem assume e quem não é paciente',d:'Evita a Sofia escrevendo por cima da recepção e fornecedor entrando no funil de venda.',q:[
  ['Quando alguém da equipe responde pelo mesmo número, o que ela faz','s',{b:1,o:['Para e não volta mais naquela conversa','Para e volta se o paciente escrever depois','Continua junto']}],
- ['Quando a Sofia deve chamar a equipe?','l',{vu:1,b:1}],
+ ['Quando a Sofia deve chamar a equipe?','l',{vu:1,b:1,h:'Exemplo: reclamação, pedido de boleto ou documento, paciente que insiste em falar com uma pessoa, assunto que ela não sabe responder.'}],
  ['Telefones que ela nunca deve responder','l',{vu:1,b:1,h:'Equipe, laboratório, fornecedor, contador, número pessoal dos sócios, família. Escreva nome e número de cada um. Só a categoria, como fornecedor, não basta. Se não houver, escreva nenhum.'}],
  ['A recepção marca direto no sistema? Todo agendamento feito à mão vai ser lançado lá?','l',{vu:1,b:1,h:'Agendamento que não está no sistema ela não enxerga: oferece o horário de novo e manda lembrete errado.'}],
- ['Quem recebe o chamado da Sofia em cada unidade: nome e WhatsApp','l',{vu:1,b:1}],
+ ['Quando a Sofia precisar passar a conversa para uma pessoa, quem recebe o aviso em cada unidade? Nome e WhatsApp','l',{vu:1,b:1}],
  ['Qual mensagem a clínica aprova para dor ou urgência quando a equipe estiver fechada?','l',{vu:1,b:1,h:'Informe o horário de retorno e a orientação aprovada pela clínica para casos graves.'}]
 ]},
 
 {et:2,t:'Lembrete e follow-up',d:'Só o essencial. Os textos nós escrevemos e você aprova.',q:[
  ['Lembrete de consulta: quantas horas antes e a que hora do dia','t',{b:1,h:'Para consulta cedo, o lembrete de 3 horas cairia de madrugada. Diga se ele sai mais tarde ou se fica só o de 24 horas.'}],
  ['O lembrete vale para quem','s',{b:1,o:['Todos os pacientes agendados no sistema','Somente quem conversou com a Sofia','Somente avaliações novas','Não quero lembrete']}],
- ['Horário em que ela nunca pode enviar nada','t',{b:2}],
+ ['Horário em que ela nunca pode enviar nada','t',{b:2,h:'O padrão da casa é não enviar nada entre 21h e 8h. Deixe em branco se estiver bom.'}],
  ['Quando o paciente confirma pela Sofia, quem marca a consulta como confirmada no sistema?','t',{vu:1,b:2,h:'Nem todo sistema permite que a Sofia faça essa marcação sozinha.'}]
 ]},
 
@@ -372,7 +372,7 @@ var S=[
  ['Chama a equipe quando o paciente reclama, cobra, fala de valor fora da tabela ou pede algo que ela não resolve.','p',{}],
  ['Marca etiqueta de agendou, pediu valor, convênio e não quis.','p',{}],
  ['PIX, boleto e link de pagamento seguem a resposta do bloco Preço e pagamento.','p',{}],
- ['Não responde contatos marcados como equipe, fornecedor ou laboratório.','p',{}],
+ ['Não responde os números da equipe, de fornecedor e de laboratório que vocês listarem.','p',{}],
  ['Li os padrões acima e confirmo todos, com as exceções que escrevi.','c',{b:1}]
 ]},
 
@@ -390,8 +390,8 @@ var S=[
 ]},
 
 {et:3,t:'Teste e aceite',d:'Combinado antes, o aceite é rápido. Combinado depois, vira discussão.',q:[
- ['Liste dez conversas que a Sofia precisa resolver bem para você considerar o projeto aceito','l',{b:1,h:'Escreva como o paciente escreveria. Exemplo: quanto custa o implante; aceita Unimed; tem horário sábado de manhã; quero remarcar. Se vocês não informam valores pelo WhatsApp, digam qual resposta a Sofia deve usar e qual próximo passo oferecer.'}],
- ['Quem da clínica vai testar, e podemos testar em um número de teste antes de ligar no número real?','l',{b:1}],
+ ['Escreva as perguntas que seus pacientes mais fazem (de 3 a 10), do jeito que eles escrevem','l',{b:2,h:'Escreva como o paciente escreveria. Exemplo: quanto custa o implante; aceita Unimed; tem horário sábado de manhã; quero remarcar. Se vocês não informam valores pelo WhatsApp, digam qual resposta a Sofia deve usar e qual próximo passo oferecer.'}],
+ ['Quem da equipe vai conversar com a Sofia fingindo ser paciente, antes de ela entrar no ar? Nome e WhatsApp','l',{b:1}],
  ['Alguém da clínica vai mexer na configuração da Sofia depois de pronta?','s',{b:2,o:['Não, só a Hawki','Sim, mas avisa antes','Sim, livremente']}],
  ['Ficou combinado na venda algo que não aparece neste formulário? O quê?','l',{b:2,h:'A Hawki vai conferir os combinados antes de incluí-los no atendimento.'}]
 ]}
@@ -447,7 +447,14 @@ S.forEach(function(sec,si){
   if(sec.uni) SI_UNI=si;
   if(!sec.rep) sec.q.forEach(function(q,qi){ if((q[2]||{}).qtd) K_QTD='s'+si+'_q'+qi });
 });
-function nUni(){ return SI_UNI<0?1:repCount(SI_UNI) }
+/* ficha de unidade vazia no fim da lista (e que a pessoa não declarou) não conta:
+   senão "Unidade 2" vazia liberava a pergunta "Em qual unidade atende" */
+function nUni(){
+  if(SI_UNI<0) return 1;
+  var n=repCount(SI_UNI);
+  while(n>1 && fichaVazia(SI_UNI,n-1)) n--;
+  return n;
+}
 function nomesUni(){
   var out=[];
   for(var r=0;r<nUni();r++){
@@ -480,7 +487,7 @@ function campo(key,q,sl){
     row.appendChild(el('div','tx',lbl));
     var b=el('button','btn sm gh',get(key)?'Editar exceção':'É diferente aqui');
     var box=el('div','pdfix'); box.style.display=get(key)?'':'none';
-    var ta=el('textarea'); ta.placeholder='Escreva como é na sua clínica'; ta.value=get(key)||'';
+    var ta=el('textarea'); ta.placeholder='Escreva como deve ser na sua clínica, com número quando houver (ex.: até 30 dias).'; ta.value=get(key)||'';
     ta.style.minHeight='64px';
     ta.oninput=function(){ state.a[key]=ta.value; save(); row.className='pd'+(ta.value.trim()?' diff':'') };
     box.appendChild(ta);
@@ -695,7 +702,7 @@ function build(){
           bd.appendChild(rep);
         })(r);
       }
-      var add=el('button','btn','Adicionar '+sec.rep.label.toLowerCase());
+      var add=el('button','btn',sec.uni?'Adicionar outra unidade (outro endereço)':'Adicionar outro profissional');
       add.onclick=function(){ state.rep['s'+si]=repCount(si)+1; save(); build(); refresh() };
       bd.appendChild(add);
     } else {
@@ -703,6 +710,33 @@ function build(){
     }
     blk.appendChild(bd);
     root.appendChild(blk);
+  });
+}
+
+/* Ficha repetível (r>0) totalmente vazia: não conta como pendência, não entra no
+   resumo e é removida no envio. Foi o que gerou "Unidade 2" e "Profissional 2"
+   vazios (16 pendências falsas). Exceção: se a pessoa declarou 2 ou mais unidades
+   em "Quantas unidades", a ficha da unidade declarada continua valendo. */
+function qtdDeclarada(){
+  if(!K_QTD) return 1;
+  var n=parseInt(String(get(K_QTD)||''),10);
+  return (n&&!isNaN(n))?n:1;
+}
+function fichaVazia(si,r){
+  var sec=S[si];
+  if(!sec.rep || r<1) return false;
+  if(sec.uni && r<qtdDeclarada()) return false;
+  for(var qi=0;qi<sec.q.length;qi++){ if(filled(get('s'+si+'_r'+r+'_q'+qi))) return false }
+  if(sec.uni){
+    for(var b=0;b<BASES_VU.length;b++){ if(filled(get(BASES_VU[b]+'_u'+r))) return false }
+  }
+  return true;
+}
+/* remove, da última para a primeira, as fichas vazias (removeFicha acerta os índices) */
+function removeVazias(){
+  S.forEach(function(sec,si){
+    if(!sec.rep) return;
+    for(var r=repCount(si)-1;r>=1;r--){ if(fichaVazia(si,r)) removeFicha(si,r) }
   });
 }
 
@@ -716,7 +750,7 @@ function keysOf(si){
     else out.push([k,q]);
   }
   if(sec.rep){ var n=repCount(si);
-    for(var r=0;r<n;r++) sec.q.forEach(function(q,qi){ push('s'+si+'_r'+r+'_q'+qi,q) });
+    for(var r=0;r<n;r++){ if(fichaVazia(si,r)) continue; sec.q.forEach(function(q,qi){ push('s'+si+'_r'+r+'_q'+qi,q) }) }
   } else sec.q.forEach(function(q,qi){ push('s'+si+'_q'+qi,q) });
   return out;
 }
@@ -784,6 +818,7 @@ function md(){
     if(sec.rep){
       var n=repCount(si);
       for(var r=0;r<n;r++){
+        if(fichaVazia(si,r)) continue;
         var nomeR=sec.rep.label+' '+(r+1);
         if(sec.uni){ var nu=get('s'+si+'_r'+r+'_q0'); if(nu&&String(nu).trim()) nomeR+=': '+String(nu).trim() }
         var sub=[], ctx=sec.t+' / '+nomeR+': ';
@@ -821,7 +856,7 @@ function pacote(){
     qtd_unidades: nUni(),
     faltam_essenciais: FALTAM.b,
     faltam_depois: FALTAM.c,
-    versao_form: 'essencial-v3',
+    versao_form: 'essencial-v4',
     respostas: state.a,
     varia_por_unidade: state.vu,
     repeticoes: state.rep,
@@ -837,6 +872,7 @@ function nomeArq(){
 var enviando=false;
 function enviar(){
   if(enviando) return;
+  removeVazias();
   var b=document.getElementById('bSend');
   /* sem link de convite (arquivo aberto solto) o envio direto não existe:
      baixa o arquivo, que é o caminho antigo e continua valendo */
